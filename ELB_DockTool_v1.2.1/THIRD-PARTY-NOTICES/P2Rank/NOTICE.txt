@@ -1,0 +1,4 @@
+P2Rank
+Licence: MIT (upstream project).
+Project: https://github.com/rdk/p2rank
+P2Rank is downloaded through ELB-DockTool setup; its release archive is not included in this source package.

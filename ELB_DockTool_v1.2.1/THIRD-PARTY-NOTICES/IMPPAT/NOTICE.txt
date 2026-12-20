@@ -1,0 +1,12 @@
+IMPPAT DATA AND RESOURCE NOTICE
+
+The source code can read a local IMPPAT-derived SQLite database and associated structure/property files.
+No IMPPAT-derived SQLite database, TSV tables, SDF archives, or report caches are included in this source package.
+
+IMPPAT is an independent resource. The ELB-DockTool GPL-3.0-only licence does not apply to or relicense
+the IMPPAT database or its derivatives. The official IMPPAT resource identifies CC BY-NC-ND 4.0 terms.
+Obtain data from the official source and follow its current licence. Do not redistribute a transformed SQLite
+bundle unless that exact redistribution is permitted or written permission has been obtained.
+
+Official resource: https://cb.imsc.res.in/imppat/
+Licence/download information: https://cb.imsc.res.in/imppat/download

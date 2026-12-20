@@ -1,0 +1,4 @@
+3Dmol.js
+Licence: BSD 3-Clause (upstream project notice).
+Project: https://github.com/3dmol/3Dmol.js
+Used by the independent docking interpretation viewer. The viewer loads the library as an external resource.

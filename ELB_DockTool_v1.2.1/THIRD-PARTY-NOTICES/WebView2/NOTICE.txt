@@ -1,0 +1,6 @@
+Microsoft Edge WebView2 SDK
+Version referenced by ELB-DockTool: 1.0.2849.39
+Project/package: https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.2849.39
+The SDK and runtime are governed by Microsoft's applicable licence and distribution terms.
+They are not relicensed under the ELB-DockTool GPL-3.0-only licence. Review the exact Microsoft
+terms and GPL compatibility before redistributing a compiled application.

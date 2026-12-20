@@ -1,0 +1,29 @@
+OPEN BABEL — THIRD-PARTY NOTICE
+
+Open Babel is an independent third-party chemical toolbox used by ELB DockTool
+through the user-configured `obabel.exe` executable for selected conversion,
+hydrogen-addition, preparation, and result-display workflows.
+
+License:
+GNU General Public License, version 2.0 (GPL-2.0-only).
+
+The Open Babel project is distributed under GPL-2.0-only. ELB DockTool does not
+own, re-license, modify, or replace the Open Babel license.
+
+This ELB DockTool release does NOT include or redistribute an Open Babel
+executable. Users who install or use Open Babel must obtain it from an
+appropriate source and comply with the applicable Open Babel license and
+notices for the installed version.
+
+If Open Babel is redistributed separately with another distribution, the
+redistributor must comply with the GPL-2.0-only terms and provide the required
+license and corresponding-source information applicable to that distribution.
+
+Project:
+https://github.com/openbabel/openbabel
+
+License/source information:
+https://github.com/openbabel/openbabel/blob/master/COPYING
+
+Open Babel website:
+https://openbabel.org/

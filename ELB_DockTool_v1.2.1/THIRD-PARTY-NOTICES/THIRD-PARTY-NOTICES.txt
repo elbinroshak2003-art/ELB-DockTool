@@ -1,0 +1,29 @@
+THIRD-PARTY COMPONENT INVENTORY — ELB-DockTool v1.2.1
+
+The GNU GPL-3.0-only LICENSE file applies to original ELB-DockTool source code.
+It does not replace licences for the independent components listed below.
+
+COMPONENT                              LICENCE / STATUS
+AutoDock Vina and vina_split           Apache-2.0; executables included in dist/
+Open Babel                             GPL-2.0-only; separate executable, not included
+Meeko                                  LGPL-2.1; separate Python package
+PDBFixer                               MIT; separate Python package
+OpenMM                                 Multiple upstream component licences; separate package
+P2Rank                                 MIT; downloaded at setup, not included
+RDKit                                  BSD family; separate Python dependency
+NAudio                                 MIT; NuGet package 2.2.1
+Microsoft.Data.Sqlite                  MIT; NuGet package 8.0.11
+Microsoft.ML.OnnxRuntime               MIT; NuGet package 1.30.0
+Microsoft.Web.WebView2                 Microsoft terms; NuGet SDK 1.0.2849.39
+3Dmol.js                               BSD 3-Clause; external viewer library
+whisper.cpp                            MIT; downloaded/configured separately
+openWakeWord source                    Apache-2.0; separate runtime setup
+openWakeWord pretrained models         Model-specific; upstream notice identifies CC BY-NC-SA 4.0
+Silero VAD/model                       Check exact upstream package/model terms
+IMPPAT data                            CC BY-NC-ND 4.0 per official download page; excluded
+
+Preserve each component's original notice and licence. Review transitive NuGet/Python dependencies
+and exact package/model versions when producing a release. The WebView2 SDK's Microsoft terms
+should be checked for compatibility with GPL-3.0-only before redistributing compiled binaries.
+
+No IMPPAT-derived SQLite, TSV, SDF or cached report data is included in this source package.

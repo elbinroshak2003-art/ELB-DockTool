@@ -1,0 +1,4 @@
+Silero Voice Activity Detector
+Project: https://github.com/snakers4/silero-vad
+The application uses the Silero VAD integration and obtains model/runtime components separately.
+Check the licence and attribution accompanying the exact package/model version used in a particular release.

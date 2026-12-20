@@ -1,0 +1,4 @@
+whisper.cpp
+Licence: MIT (upstream project).
+Project: https://github.com/ggml-org/whisper.cpp
+ELB-DockTool downloads/configures the speech engine through its voice setup workflow. It is not included here.

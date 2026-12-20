@@ -1,0 +1,15 @@
+AUTODOCK VINA — THIRD-PARTY NOTICE
+
+AutoDock Vina is an independent third-party docking program.
+
+License: Apache License 2.0.
+
+The Vina executables distributed with this release remain subject to the
+Apache License 2.0 and the applicable Vina notices. The ELB-DockTool project
+license does not replace the Vina license.
+
+Project:
+https://github.com/ccsb-scripps/AutoDock-Vina
+
+The Apache License, Version 2.0 text is provided in this directory as
+LICENSE-APACHE-2.0.txt.

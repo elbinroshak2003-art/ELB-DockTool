@@ -1,0 +1,254 @@
+﻿JARVIS GUIDE — NORMAL TASK
+ELB-DockTool v1.2.1
+==================================================
+
+MODE RULES
+----------
+Normal Task is for explanations, scientific research and database lookups. It never changes ELB-DockTool application state. To operate the application, explicitly say `activate tool task` or click TOOL TASK.
+
+NO-API BEHAVIOR
+---------------
+Without an API key, deterministic scientific routes still work where ELB-DockTool has a direct implementation, including PubChem, RCSB PDB, IMPPAT and PubMed routes. Common Normal Task conversation and the built-in offline ELB/JARVIS knowledge layer also work without a provider key. Genuinely open-ended questions outside those local/live layers require a verified provider key. The provider is a fallback writer/explainer only; it is not the source of scientific identifiers or numeric database facts.
+
+GENERAL SCIENTIFIC QUESTIONS
+-----------------------------
+• what is molecular docking
+• explain molecular docking
+• what is AutoDock Vina
+• what is PDB
+• what is PDBQT
+• what is SMILES
+• what is a docking score
+• what is binding affinity
+• what is a ligand
+• what is a receptor
+• what is PDBFixer
+• what is Meeko
+• what is Open Babel
+• what is hydrogen bonding
+• what is RMSD
+• what is a grid box
+• what is molecular dynamics
+• what is virtual screening
+
+PUBCHEM
+-------
+• what are the properties of caffeine
+• properties of aspirin
+• what is the molecular formula of aspirin
+• what is the molecular weight of caffeine
+• what is the XLogP of caffeine
+• what is the TPSA of quercetin
+• what are the hydrogen bond donors of aspirin
+• show synonyms of aspirin
+• find the IUPAC name of aspirin
+
+STRUCTURAL IDENTIFIERS
+----------------------
+• structural identifiers of aspirin
+• find structural identifiers for aspirin
+• what is the SMILES of aspirin
+• what is the InChI of aspirin
+• what is the InChIKey of aspirin
+
+PDB / PROTEIN / UNIPROT
+-----------------------
+• find the PDB structure of EGFR
+• show PDB IDs for EGFR
+• what is PDB 1M17
+• what protein is in PDB 1M17
+• find the UniProt entry for EGFR
+• what is the function of EGFR
+
+LITERATURE
+----------
+• find papers on molecular docking
+• search PubMed for quercetin docking
+• find recent papers on quercetin and EGFR
+• search Google Scholar for molecular docking
+• find literature on curcumin and diabetes
+
+IMPPAT — IMPORTANT TERMINOLOGY
+-----------------------------
+IMPPAT therapeutic-use URLs use the database vocabulary `diabetic` for the diabetes mellitus plant association page. Therefore these should resolve to the same therapeutic-use search:
+• search diabetic related plants
+• find plants related to diabetes
+• find medicinal plants for diabetes research
+• research phytochemicals associated with diabetes
+
+For the therapeutic-use route, JARVIS keeps the user's wording for display but maps `diabetes` / `diabetes mellitus` to the IMPPAT `diabetic` search term.
+
+IMPPAT FOLLOW-UP
+----------------
+• select 1
+• select 2
+• select 3
+• select [listed plant name]
+
+MODE DISTINCTION
+----------------
+• `what is SMILES` → definition
+• `what is the SMILES of aspirin` → PubChem structural lookup
+• `what are the properties of caffeine` → PubChem property lookup
+• `find plants related to diabetes` → IMPPAT therapeutic-use research
+• `enable missing heavy atoms` → Tool Task, not Normal Task
+• `download 5KIR protein` → Tool Task, not Normal Task
+
+NORMAL TASK DOES NOT OPERATE THE UI
+-----------------------------------
+Normal Task may explain how to perform an operation, but it does not click buttons, change checkboxes, move grids, prepare receptors, download application files, or start docking.
+
+
+UPGRADED FLEXIBLE RESEARCH ROUTER
+---------------------------------
+The router is deterministic and compositional. It does not need one hard-coded sentence per question; it combines intent + entity + property + phrasing. It accepts common global English, Indian English, and Tanglish particles/word order such as "oda", "ku", "pathi", "enna", "venum", "sollu", "kaatu", "kidaikuma", "please tell", "can you show", "I need", "give me", "look up", and common Whisper spellings.
+
+LIVE SOURCE POLICY
+------------------
+PDB/structure discovery -> RCSB Search API.
+Single PDB record -> RCSB Data API.
+Disease -> target/receptor/PDB -> Open Targets -> reviewed UniProt -> RCSB.
+Compound identity/properties/SMILES -> PubChem PUG REST.
+Molecular descriptors -> local RDKit and PaDEL-Descriptor. SwissADME -> user-controlled SMILES submission and CSV import; the website is not automated. SwissTargetPrediction/SwissSimilarity/SwissBioisostere/pkCSM/ADMETlab are link-outs only and are never claimed as executed.
+Protein function/sequence -> UniProt REST.
+Bioactivity/IC50/Ki/Kd -> ChEMBL REST, with BindingDB queried as a live secondary fallback when ChEMBL returns no usable affinity rows.
+Drug labels/approval-label data -> openFDA; DrugBank is never queried.
+Normalized drug concepts/interactions -> RxNorm/RxNav.
+Pathway context -> KEGG REST.
+Protein-protein networks -> STRING API.
+Predicted structures -> AlphaFold DB API after UniProt resolution.
+Literature -> PubMed + Europe PMC direct REST APIs; no search-engine scraping is required for the active route.
+Indian medicinal-plant/phytochemical -> IMPPAT first.
+Disease educational definitions -> MedlinePlus/NLM. Disease-gene associations use Open Targets first and DisGeNET only as a configured secondary source; no key means no guessed fallback.
+Purchasable virtual-screening libraries -> ZINC link-out only.
+
+FACTUALITY GUARANTEE
+--------------------
+Never invent PDB IDs, UniProt accessions, SMILES, formulas, molecular weights, scores, assay values, target lists, or other identifiers/numbers. A live-source failure is reported as a source failure. The fallback LLM is only an explainer/writer for requests not handled by the deterministic research layer, and it must not manufacture scientific identifiers or numbers.
+
+COVERAGE MODEL
+--------------
+This design covers thousands of practical CADD questions by composition rather than maintaining 1,000 brittle sentence rules: each of the source categories can combine many question verbs, word orders, properties, aliases, and entities. Examples include "what", "how much", "tell me", "can you find", "show", "give", "look up", "need", "is there", "which", and Tanglish variants, combined with PDB/target/compound/disease/protein/property requests.
+
+FLEXIBLE PHRASE EXAMPLES
+------------------------
+The same route is intended to work across different question shapes, including:
+• "PDB IDs for COX2?"
+• "Can you show me the structures available for COX-2?"
+• "cox2 pathi pdb id sollu"
+• "what structures do we have for EGFR kinase"
+• "metformin oda molecular weight enna"
+• "tell me metformin weight and smiles"
+• "diabetes ku target proteins enna"
+• "which receptors are linked with diabetic disease"
+• "find recent studies about GLP-1 receptor agonists"
+• "GLP1R pathi latest papers irukka"
+• "is aspirin FDA approved and what does the label say"
+• "does aspirin have any drug interaction with warfarin"
+• "what is PDB 6LU7 and what is bound there"
+• "UniProt P06213 oda sequence kudu"
+• "known inhibitors for EGFR with IC50"
+• "if no experimental PDB exists, is there an AlphaFold model"
+
+SAFETY ROUTING
+--------------
+When a question looks scientific but no supported route can provide its factual identifiers/numbers, JARVIS does not invent an answer. It reports that the supported live sources did not resolve the request and asks for a more specific entity/source. The LLM fallback remains a writer/explainer, not a database.
+
+
+ROUTING DESIGN NOTE
+-------------------
+The router is intentionally compositional rather than a list of 1,000 exact questions. A route is selected from the combination of question intent, scientific entity, property/measurement, and conversational markers. This lets many equivalent phrasings map to the same authoritative source without asking the LLM to decide the database.
+
+OFFLINE NORMAL TASK + CONVERSATION LAYER (NO API KEY REQUIRED)
+---------------------------------------------------------------
+JARVIS now has a deterministic offline Normal Task knowledge layer before the optional
+Gemini fallback. This layer is designed for common ELB-DockTool procedures,
+installation/troubleshooting questions, project identity, and ordinary conversation.
+
+The offline corpus is:
+• 100 intent families
+• 10 parsing variants per family
+• exactly 1,000 curated question/answer examples
+• stored in JARVIS/OfflineKnowledge/JARVIS_OFFLINE_KNOWLEDGE_1000.jsonl
+• loaded by JarvisOfflineKnowledge.cs
+
+The 1,000 examples are NOT 1,000 separate C# if/else rules. They are a local
+paraphrase/benchmark corpus used by a deterministic keyword/intent matcher. This keeps
+normal phrasing flexible while keeping the answer text controlled and reproducible.
+
+OFFLINE TOPICS INCLUDE
+----------------------
+• WSL installation, version checks, Ubuntu installation, WSL update, WSL GPU checks
+• WSL/Windows path conversion and Conda environment paths
+• Conda activation and environment verification
+• Meeko installation, verification, Python requirement, dependency conflicts
+• ProDy and mmCIF support
+• PDBFixer role and missing atoms/residues/hydrogens/nonstandard residues
+• receptor inspection, cleanup, chains, waters, HETATM and receptor PDBQT
+• ligand direct preparation, minimization and SMILES-to-PDBQT
+• PDB vs PDBQT and SDF vs PDBQT
+• docking grid center/size and Vina parameters
+• docking workflow, start/error handling, result analysis, vina_split and conversion
+• IMPPAT/phytochemical workflow, filters, properties and transfer to Ligands
+• Settings/dependency paths, Open Babel, RDKit, PDBQT validation and logs
+• Dashboard CLEAR DATA, Tool Task vs Normal Task, API-key behavior and voice/API separation
+• project identity: JARVIS and ELB-DockTool are attributed to Elbin Roshak R
+• greetings, how-are-you, thanks, goodbye and ordinary conversational replies
+
+NO-API BEHAVIOR
+---------------
+1. Built-in CADD definitions are answered locally.
+2. The offline ELB/JARVIS knowledge corpus is checked next.
+3. Supported scientific/database questions are sent to deterministic live sources.
+4. Only genuinely open-ended requests outside those layers need an optional verified API.
+5. If no API key exists and JARVIS has no supported answer, it explicitly says it does
+   not know yet instead of inventing a fact.
+
+IMPORTANT INSTALLATION ANSWERS
+------------------------------
+WSL: the built-in guidance follows Microsoft's documented `wsl --install` path and
+links to the official WSL documentation.
+
+Meeko: the built-in guidance follows the current Meeko documentation: Python 3.10+
+is required; micromamba/conda-forge or PyPI can be used; verify the same environment
+that ELB will use; ProDy is important for the mmCIF path.
+
+workflow. It does not install or modify WSL. GPU mode requires GPU visibility inside
+WSL; if that check fails, CPU mode with `--no_gpu` is the safe fallback.
+
+PROJECT IDENTITY
+----------------
+If asked who created/developed JARVIS or ELB-DockTool, the built-in answer is:
+"I was created and developed for ELB-DockTool by Elbin Roshak R."
+JARVIS should not describe this as a scientific "discovery"; it is software development.
+
+SUPPORTED BUILT-IN TOPICS
+------------------------
+JARVIS provides local explanations and workflow guidance for:
+- ELB DockTool modules, receptor and ligand preparation, AutoDock Vina, grid settings and docking results.
+- Molecular formats, SMILES, SDF, PDB and PDBQT conversion.
+- IMPPAT plant profiles, phytochemical associations, therapeutic uses, formulations, targets and bioactivity.
+- Physicochemical descriptors, drug-likeness rules, PaDEL runtime and the SwissADME website shortcut.
+- WSL, Python, Meeko, Open Babel, PDBFixer, OpenMM and GPU/CPU setup relevant to the application.
+
+Tanglish and Indian-English phrasing is supported by the normal-task router. The application does not treat these examples as separate hard-coded commands.
+
+EXPECTED NO-API PRINCIPLE
+-------------------------
+Known questions should receive a useful built-in answer. Unknown questions should
+receive a clear "I don't know yet" response, not the old generic "configure an API key"
+message when a safe local answer is available.
+
+
+## Voice architecture update
+JARVIS voice recognition now uses whisper.cpp locally from C# with NAudio microphone capture. The previous Python/faster-whisper/Conda voice stack has been removed. First-time VOICE SETUP downloads the official whisper.cpp Windows x64 binary and a selected GGML Whisper model; transcription then works offline.
+
+SWISSADME WEBSITE SHORTCUT
+--------------------------
+- `swissadme` or `open swissadme`: opens the official SwissADME website in the default browser.
+- JARVIS does not process ADME/SMILES commands, search the PK_ADME reference cache, import result CSV files, monitor Downloads, or post ADME reports in chat.
+- The Phytochemical Library > Properties > ADMET tab remains separate and continues to display available structure-matched reference data.
+
+PADEL DESCRIPTORS
+-----------------
+PaDEL-Descriptor runs locally when a compatible 64-bit Python 3.10+ interpreter and Java 8+ are available. ELB automatically detects Python, installs or updates PaDELPy on first use when missing, saves the selected interpreter and calculates descriptors when compound properties are opened. There are no separate PaDEL setup or rerun buttons in the Properties window.

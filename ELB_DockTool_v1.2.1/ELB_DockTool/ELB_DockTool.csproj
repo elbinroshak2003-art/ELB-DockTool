@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <PublishReadyToRun>false</PublishReadyToRun>
+    <AssemblyName>ELB_DockTool</AssemblyName>
+    <ApplicationIcon>assets\ELB_DockTool.ico</ApplicationIcon>
+    <RootNamespace>ELB_DockTool</RootNamespace>
+    <Version>1.2.1</Version>
+    <AssemblyVersion>1.2.1.0</AssemblyVersion>
+    <FileVersion>1.2.1.0</FileVersion>
+    <InformationalVersion>1.2.1</InformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2849.39" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.30.0" />
+    <Content Include="InterpretationViewer\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="JARVIS\CommandMemory\commands.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="JARVIS\OfflineKnowledge\JARVIS_OFFLINE_KNOWLEDGE_1000.jsonl" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="JARVIS\Voice\**\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="JARVIS\Chat\chatbot_bridge.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="JARVIS\Chat\install_chat.bat" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="JARVIS\Research\padel_runner.py" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="JARVIS\Research\install_research.bat" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="Data\IMPPAT_Bundle.sqlite" Condition="Exists('Data\IMPPAT_Bundle.sqlite')" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="Data\2D_Structures_IMPPAT_Phytochemicals.sdf" Condition="Exists('Data\2D_Structures_IMPPAT_Phytochemicals.sdf')" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="Data\3D_Structures_IMPPAT_Phytochemicals.sdf" Condition="Exists('Data\3D_Structures_IMPPAT_Phytochemicals.sdf')" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="Data\SwissADME_ReferenceResults.json" Condition="Exists('Data\SwissADME_ReferenceResults.json')" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="Data\PK_ADME\FOUND_ADME_data.csv" Condition="Exists('Data\PK_ADME\FOUND_ADME_data.csv')" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="Data\SwissADME_Information.tsv" Condition="Exists('Data\SwissADME_Information.tsv')" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+<Content Include="JARVIS_NORMAL_TASK_GUIDE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="JARVIS_TOOL_TASK_GUIDE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="assets\profile.jpg" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="assets\ELB_DockTool.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="assets\JarvisCenterLogo.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+  </ItemGroup>
+</Project>

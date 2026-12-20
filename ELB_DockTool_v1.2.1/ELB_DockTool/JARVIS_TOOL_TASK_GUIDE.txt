@@ -1,0 +1,230 @@
+﻿JARVIS GUIDE — TOOL TASK
+ELB-DockTool v1.2.1
+==================================================
+
+MODE RULES
+----------
+Tool Task is an explicit application-control mode. Once selected, JARVIS does not silently switch to Normal Task. Use an explicit mode command to change modes.
+
+NO-API RULE
+-----------
+All deterministic Tool Task commands below are intended to work without Gemini. The local command router executes supported ELB-DockTool actions directly.
+
+GLOBAL
+------
+• activate tool task
+• activate normal task
+• docking mode on
+• docking mode off
+
+NAVIGATION
+----------
+• move to [MODULE]
+• scroll up
+• scroll down
+
+RECEPTOR PREPARATION
+--------------------
+• download pdb [ID]
+• delete loaded receptor
+• enable PDBFixer
+• disable PDBFixer
+• set pH to [NUMBER]
+• set charge assignment to [OPTION]
+• prepare receptor
+• open output folder
+• delete chain [X]
+• remove all water
+• remove all heteroatoms
+• restore all
+• restore chain [X]
+• restore water
+• save protein
+• open protein viewer
+• zoom in
+• zoom out
+• zoom in continuously
+• zoom out continuously
+• move viewer [DIRECTION]
+• stop viewer motion
+• viewer close
+• toggle missing heavy atoms
+• toggle missing residues
+• toggle replace nonstandard residues
+• toggle missing hydrogens
+• toggle crystallographic water
+• toggle polar hydrogens
+• toggle bad residues
+
+RECEPTORS
+---------
+• clear selected receptor
+• clear all receptors
+• open receptor folder
+• select receptor [NAME]
+• save receptor
+• open grid settings
+• set grid size [X] [Y] [Z]
+• set grid center [X] [Y] [Z]
+• close grid settings
+
+GRID VIEWER
+-----------
+• move grid [DIRECTION]
+• change grid size by [NUMBER]
+• center grid on residue [NAME] [NUMBER]
+• save grid setting
+• scroll grid viewer [DIRECTION]
+• close grid viewer
+• increase grid [NUMBER] on [AXIS]
+• decrease grid [NUMBER] on [AXIS]
+• move grid [NUMBER] on [AXIS]
+
+LIGANDS
+-------
+• select ligand [NAME]
+• clear selected ligands
+• clear all ligands
+• load ligands
+• direct conversion
+• save ligands
+• open ligands folder
+• open energy
+• open SMILES to PDBQT
+
+ENERGY
+------
+• set force field to [NAME]
+• set minimization steps to [NUMBER]
+• set algorithm to [NAME]
+• toggle auto convert to PDBQT
+• toggle add hydrogens
+• toggle Gasteiger charges
+• toggle generate 3D
+• minimize ligand
+• cancel minimization
+• close energy
+
+SMILES-TO-PDBQT
+---------------
+• input [NAME] SMILES
+• clear SMILES
+• add hydrogens at pH [NUMBER]
+• toggle SMILES energy minimization
+• close SMILES to PDBQT
+• download SMILES of [NAME]
+
+VINA SEARCH / RUN
+-----------------
+• set exhaustiveness to [NUMBER]
+• set number of modes to [NUMBER]
+• set energy range to [NUMBER]
+• set CPU count to [NUMBER]
+• set seed to [NUMBER]
+• set output folder to [PATH]
+• browse output folder
+
+VINA EXECUTION MONITOR
+----------------------
+• show docking status
+
+RESULTS
+-------
+• refresh results
+• open selected result
+• view docked complex
+• auto split all results
+• convert all results to PDB
+• convert all results to MOL2
+• open output
+
+PHYTOCHEMICAL LIBRARY
+---------------------
+• search plant [NAME]
+• apply filters
+• clear filters
+• stop filter
+• view compound properties
+• send compound to ligands
+• send all visible as SDF
+• send all visible as PDBQT
+• download compound SDF
+• download compound PDBQT
+• open compound
+• stop send all
+• toggle Lipinski filter
+• toggle Ghose filter
+• toggle Veber filter
+• toggle Egan filter
+• toggle GSK filter
+• toggle Pfizer filter
+
+PROPERTY CALCULATIONS
+---------------------
+Opening a compound's Properties window loads its bundled IMPPAT records, local physicochemical and drug-likeness calculations, SwissADME results when a matching report is available, and PaDEL descriptors when the local Python/Java runtime is available. PaDEL setup and execution are handled internally; there are no PaDEL setup/rerun controls in the Properties window.
+
+LOCKS
+-----
+• lock [SECTION]
+• unlock [SECTION]
+
+STRICT
+------
+• Dashboard CLEAR DATA (requires confirmation; deletes ELB-managed project files/results and clears live module state; preserves installed tools, bundled reference datasets and saved setup)
+• start docking
+• cancel docking
+• unlock docking
+
+CONFIRMATION
+------------
+• OK
+• Cancel
+
+UNIVERSAL
+---------
+• what is [X]
+
+RESEARCH
+--------
+• search related plants
+
+RESEARCH BRIDGE
+---------------
+• select research result [NUMBER]
+
+PARAMETER EXAMPLES
+------------------
+• download PDB 5KIR
+• download 5kir protein
+• download PhyKIR protein  (JARVIS maps the supported PhyKIR alias to 5KIR)
+• enable missing heavy atoms
+• disable missing heavy atoms
+• set pH to 7.4
+• set grid size 20 20 20
+• set grid center 10 12 -4
+• move grid 3 on X
+• input aspirin SMILES
+• download SMILES of aspirin
+• download smiley of aspirin  (accepted as a command-scoped SMILES alias)
+
+ACCURACY RULES
+--------------
+1. Every Tool Task command is handled by the deterministic local JARVIS executor. Tool Task never calls Gemini or any other external AI service.
+2. JARVIS reports completion only after the underlying action succeeds.
+3. A failed download, conversion, or control change is reported as a failure; JARVIS never claims success without a successful result.
+4. “smiley” is not globally rewritten to “SMILES”; it is accepted only in an explicit SMILES command.
+5. PDB IDs are parsed case-insensitively; 5KIR and 5kir are equivalent.
+6. If the user clicks TOOL TASK, the UI mode stays TOOL TASK until an explicit mode command changes it.
+7. Missing-heavy-atoms and related PDBFixer toggles are sent directly to the real checkbox.
+
+NORMAL QUESTIONS WHILE TOOL TASK IS ACTIVE
+------------------------------------------
+Tool Task does not use an external AI service. Built-in ELB-DockTool explanations can be answered from JARVIS local knowledge; an unknown general question is not guessed and should be asked in NORMAL TASK. A request to perform an application action remains a Tool Task command.
+
+SOURCE OF TRUTH
+---------------
+The complete machine-readable command variants are stored in JARVIS/CommandMemory/commands.json. This guide lists every canonical command; accepted speech/typing variants are stored beside each command.
+
+SWISSADME WEBSITE SHORTCUT
+- Type `swissadme` or `open swissadme` in JARVIS to open the official website in the default browser.
+- JARVIS does not search ADME data, process SMILES for ADME, or import SwissADME reports.

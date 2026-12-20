@@ -1,0 +1,5 @@
+openWakeWord
+Project: https://github.com/dscripka/openWakeWord
+The upstream project identifies the framework source as Apache-2.0. Its pretrained model files have separate
+licensing, including CC BY-NC-SA 4.0 terms for models identified by the upstream notice. Models are obtained
+separately through setup and are not included in this source package.

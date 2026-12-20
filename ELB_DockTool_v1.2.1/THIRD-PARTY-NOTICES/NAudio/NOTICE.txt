@@ -1,0 +1,5 @@
+NAudio
+Version referenced by ELB-DockTool: 2.2.1
+Licence: MIT
+Project: https://github.com/naudio/NAudio
+NAudio is used for audio capture and related voice-input functions. It remains a separate third-party component.

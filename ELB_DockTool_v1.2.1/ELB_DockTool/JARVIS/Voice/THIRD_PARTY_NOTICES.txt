@@ -1,0 +1,29 @@
+ELB-DockTool — JARVIS Voice third-party notices
+
+whisper.cpp
+Copyright (c) 2023-2026 The ggml authors
+License: MIT
+The whisper.cpp source and Windows binaries are used as the local speech-recognition engine.
+Official project: https://github.com/ggml-org/whisper.cpp
+
+NAudio
+Copyright 2020 Mark Heath
+License: MIT
+NAudio is used by the C# application for microphone capture.
+Official project: https://github.com/naudio/NAudio
+
+Whisper GGML models
+The selected GGML Whisper model is downloaded from the official ggml-org/whisper.cpp model repository during first-time setup. Model licensing/terms should be reviewed from the upstream model repository before redistributing model files as part of a public ELB-DockTool release.
+
+
+Silero VAD
+Official repository: https://github.com/snakers4/silero-vad
+Used as a local ONNX VAD model. See the upstream repository for license and model-specific terms.
+
+WeSpeaker
+Official repository: https://github.com/wenet-e2e/wespeaker
+Runtime model: VoxCeleb ResNet34-LM ONNX. Model licensing follows the upstream model/dataset terms; the upstream documentation identifies VoxCeleb-based pretrained models as CC BY 4.0.
+
+Microsoft.ML.OnnxRuntime
+NuGet package: Microsoft.ML.OnnxRuntime
+Used for local ONNX inference. See the package license and upstream ONNX Runtime project for current terms.

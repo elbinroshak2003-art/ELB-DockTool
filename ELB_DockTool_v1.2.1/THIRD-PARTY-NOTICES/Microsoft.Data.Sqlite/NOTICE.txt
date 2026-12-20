@@ -1,0 +1,6 @@
+Microsoft.Data.Sqlite
+Version referenced by ELB-DockTool: 8.0.11
+Licence: MIT (verify the package and its transitive dependencies for the exact build)
+Project: https://github.com/dotnet/efcore
+Package: https://www.nuget.org/packages/Microsoft.Data.Sqlite/8.0.11
+Used for local SQLite database access.

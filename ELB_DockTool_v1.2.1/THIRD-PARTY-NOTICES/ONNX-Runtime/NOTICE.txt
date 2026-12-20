@@ -1,0 +1,6 @@
+Microsoft.ML.OnnxRuntime
+Version referenced by ELB-DockTool: 1.30.0
+Licence: MIT
+Project: https://github.com/microsoft/onnxruntime
+Package: https://www.nuget.org/packages/Microsoft.ML.OnnxRuntime/1.30.0
+Used for local ONNX model inference. Third-party model files retain their own terms.
