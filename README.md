@@ -57,16 +57,6 @@ These components are external dependencies and are not included as source code i
 
 See `THIRD-PARTY-NOTICES/DEPENDENCY-LICENSES.md` for the component inventory and upstream links.
 
-## IMPPAT data are not included in this public repository
-
-The ELB-DockTool source supports the local IMPPAT-derived workflow, but this repository does **not** include the SQLite database, source TSV datasets, SDF structure archives, or SwissADME cache files.
-
-The supplied IMPPAT notice identifies the source data under CC BY-NC-ND 4.0. The application’s transformed SQLite index is a separate data artefact; the project’s GPL-3.0 licence does not grant rights to redistribute it. The public repository therefore contains only an empty `src/ELB_DockTool/Data/` placeholder with the required filenames documented.
-
-Without an authorized local data bundle, the offline Phytochemical Library search and local structure-preview functions will be unavailable. Other application modules can still be built and used. Obtain data from the official IMPPAT source and confirm the current terms before copying data into a public release.
-
-Official resource: https://cb.imsc.res.in/imppat/  
-Download/licensing information: https://cb.imsc.res.in/imppat/download
 
 ## Repository structure
 
