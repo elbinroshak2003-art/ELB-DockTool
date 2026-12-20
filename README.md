@@ -4,6 +4,9 @@ ELB-DockTool is a Windows x64 C# Windows Forms application that organizes recept
 
 This repository contains the original application source, application assets, viewer files, JARVIS code and setup scripts, the build script, and the AutoDock Vina executables required by the build. Generated build folders and the IMPPAT-derived data bundle are intentionally excluded.
 
+# How to download
+Go to release ---- under assets download the setup.exe file of the tool 
+
 ## Licence
 
 The original ELB-DockTool source code in this repository is released under the **GNU General Public License v3.0 (GPL-3.0-only)**. See [`LICENSE`](LICENSE).
@@ -33,16 +36,6 @@ ELB-DockTool coordinates established third-party components; it does not claim o
 - Microsoft Edge WebView2 Runtime for the embedded viewer.
 - A compatible 64-bit Python environment for Meeko, PDBFixer/OpenMM, RDKit, and configured research packages.
 - Java 17 or later for P2Rank. Java 8 or later is used by the PaDEL route.
-
-## Build the application
-
-1. Clone or download this repository.
-2. Open `src/ELB_DockTool/ELB_DockTool.csproj` in Visual Studio, or open a Windows Command Prompt.
-3. Run `src/ELB_DockTool/BUILD_EXE.bat`.
-4. The build script restores NuGet dependencies and publishes a self-contained Windows x64 folder in `src/ELB_DockTool/publish/`.
-5. Keep the complete `publish` folder together when launching ELB-DockTool.
-
-The build script copies `vina.exe` and `vina_split.exe` from `src/ELB_DockTool/dist/` into the publish folder. Their Apache License 2.0 text and notice are retained in `THIRD-PARTY-NOTICES/AutoDock-Vina/`.
 
 ## External dependencies and first-run setup
 
