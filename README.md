@@ -1,7 +1,8 @@
 # ELB-DockTool v1.2.1
 
 IMPORTANT NOTICE
-THE TOOL IS STILL UNDER DEVELOPEMENT AND VALIDATION CHECK.......SOON THE UPDATED VERSION WILL BE AVAILABLE AT ASSETS AT THE SAME PLACE 
+
+"THE TOOL IS STILL UNDER DEVELOPEMENT AND VALIDATION CHECK.......SOON THE UPDATED VERSION WILL BE AVAILABLE AT ASSETS AT THE SAME PLACE"
 
 ELB-DockTool is a Windows x64 C# Windows Forms application that organizes receptor preparation, ligand preparation, P2Rank binding-site prediction, AutoDock Vina docking, docking-result interpretation, local phytochemical-data access, and the JARVIS assistant in one graphical workflow.
 
